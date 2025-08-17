@@ -13,8 +13,8 @@ export function useGameLogic(
 	gameState: GameState,
 	setGameState: React.Dispatch<React.SetStateAction<GameState>>,
 ) {
-	const gameLoopRef = useRef<number>();
-	const lastTimeRef = useRef<number>(0);
+	const gameLoopRef = useRef<number | null>(null);
+	const lastTimeRef = useRef<number | null>(null);
 
 	// 生成僵尸
 	const spawnZombie = useCallback(() => {
@@ -242,7 +242,7 @@ export function useGameLogic(
 	// 游戏主循环
 	const gameLoop = useCallback(
 		(currentTime: number) => {
-			if (lastTimeRef.current === 0) {
+			if (lastTimeRef.current === null) {
 				lastTimeRef.current = currentTime;
 			}
 
@@ -275,7 +275,7 @@ export function useGameLogic(
 	useEffect(() => {
 		gameLoopRef.current = requestAnimationFrame(gameLoop);
 		return () => {
-			if (gameLoopRef.current) {
+			if (gameLoopRef.current !== null) {
 				cancelAnimationFrame(gameLoopRef.current);
 			}
 		};
